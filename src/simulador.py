@@ -4,6 +4,7 @@ from pathlib import Path
 import csv
 import random
 import time
+import argparse
 
 #constante que aponta para o diretorio de teste 
 CAMINHO_TESTE = Path("/tmp/fim_teste")
@@ -85,3 +86,29 @@ def simular_ataques(qtd_eventos: int, intervalo: float) -> None:
             
             escritor.writerow([idx, f"{agora:.6f}", str(alvo), tipo])
             log_file.flush()
+
+def main() -> None:
+    """Interpretador de argumentos na linha de comando"""
+    # Leitor de argumentos
+    parser = argparse.ArgumentParser(description="Como usar o simulador.py")
+
+    # Criação de argumentos para a linha de comando
+    parser.add_argument("-p", "--preparar", action="store_true", help="Cria (ou limpa e recria) os arquivos fictícios em /tmp/fim_teste.")
+    parser.add_argument("-a", "--atacar", action="store_true", help="Simula alterações de conteúdo e permissão e salva os timestamps em CSV.")
+    parser.add_argument("-q", "--arquivos", type=int, default=1000, help="Quantidade de arquivos criados no modo --preparar (padrão: 1000).")
+    parser.add_argument("-e", "--eventos", type=int, default=24, help="Quantidade de alterações aplicadas no modo --atacar (padrão: 24).")
+    parser.add_argument("-i", "--intervalo", type=float, default=5.0, help="Intervalo em segundos entre cada alteração simulada (padrão: 5.0).")
+
+    # args recebe todos os argumentos criados
+    args = parser.parse_args()
+
+    if not args.preparar and not args.atacar:
+        parser.print_help()
+        return
+    if args.preparar:
+        preparar_ambiente(args.arquivos)
+    if args.atacar:
+        simular_ataques(args.eventos, args.intervalo)
+
+if __name__ == "__main__":
+    main()
