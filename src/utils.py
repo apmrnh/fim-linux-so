@@ -20,6 +20,18 @@ def calcular_hash(caminho: Path) -> str:
         return digest.hexdigest()
 
 def obter_permissoes(caminho: Path) -> str:
+    """Obtem permissoes de um arquivo
+
+        Args:
+            caminho: arquivo escolhido para verificar suas permissoes
+
+        Return:
+            Permissoes do arquivo
+
+    """
+    # Garante metadado de permissoes e tipo do arquivo via inode
     modo = caminho.stat().st_mode
+    # Filtra apenas permissoes do arquivo
     permissoes = stat.S_IMODE(modo)
+    # Retorna a permissao que o tem em octal
     return f"{permissoes:03o}" 
