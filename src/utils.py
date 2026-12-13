@@ -33,5 +33,5 @@ def obter_permissoes(caminho: Path) -> str:
     modo = caminho.stat().st_mode
     # Filtra apenas permissoes do arquivo
     permissoes = stat.S_IMODE(modo)
-    # Retorna a permissao que o tem em octal
+    # Retorna a permissao que o arquivo tem em octal
     return f"{permissoes:03o}" 
