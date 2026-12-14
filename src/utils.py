@@ -1,6 +1,10 @@
 import hashlib
 from pathlib import Path
 import stat
+import psutil
+
+PROCESSO_ATUAL = psutil.Process()
+PROCESSO_ATUAL.cpu_percent(interval=None)
 
 def calcular_hash(caminho: Path) -> str:
     """Calcula hash de um arquivo
@@ -35,3 +39,17 @@ def obter_permissoes(caminho: Path) -> str:
     permissoes = stat.S_IMODE(modo)
     # Retorna a permissao que o arquivo tem em octal
     return f"{permissoes:03o}" 
+
+def obter_uso_recursos() -> tuple[float, float]:
+    """Obtem a quantidade de recursos que estão sendo gastos em um processo
+
+        Return:
+            Quanto de recurso esta sendo consumido da CPU e da RAM
+
+    """
+    # Obtem o quanto a CPU esta sendo consumida
+    cpu = PROCESSO_ATUAL.cpu_percent(interval=None)
+    # Obtem o quanto a RAM esta sendo consumida e converte byte pra megabyte
+    ram_mb = PROCESSO_ATUAL.memory_info().rss / (1024 * 1024)
+    # Retorna quanto de recursos esta sendo consumido
+    return round(cpu, 2), round(ram_mb, 2)
